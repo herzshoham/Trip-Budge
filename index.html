@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="הטיול הגדול">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>תקציב הטיול הגדול</title>
+<style>
+:root{--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--ink:#fff;--mute:#8e8e93;--line:#38383a;--blue:#0a84ff;--green:#30d158;--red:#ff453a;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Arial,sans-serif;line-height:1.4}
+main{max-width:560px;margin:0 auto;padding:12px 16px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 14px}
+h1{font-size:34px;font-weight:700;letter-spacing:-.8px;margin:0;line-height:1.1}
+.sub{color:var(--mute);font-size:14px;margin-top:2px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 10px}
+.sec b{font-size:20px;font-weight:700;letter-spacing:-.3px}.sec span{font-size:13px;color:var(--mute)}
+.icon{width:36px;height:36px;border-radius:50%;background:var(--card);border:0;color:var(--blue);font-size:18px;cursor:pointer}
+.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07)}
+h2{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 12px;letter-spacing:.3px}
+.hero{background:linear-gradient(160deg,#26262a 0%,#1c1c1e 65%)}
+.hero .lab{color:var(--mute);font-size:14px}
+.hero .big{font-size:46px;font-weight:700;letter-spacing:-1.5px;line-height:1.1}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stats div{flex:1;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:18px}.stats span{font-size:12px;color:var(--mute)}
+.chart{display:flex;align-items:center;gap:18px}
+.dwrap{position:relative;width:148px;height:148px;flex:none}
+.dwrap svg{width:100%;height:100%}
+.dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dc b{font-size:22px;letter-spacing:-.5px}.dc span{font-size:11px;color:var(--mute)}
+.leg{flex:1;min-width:0}
+.lg{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0}
+.lg i{width:10px;height:10px;border-radius:50%;flex:none}
+.lg em{font-style:normal;margin-inline-start:auto;color:var(--mute);direction:ltr;font-size:13px}
+.grp{margin-bottom:14px}
+.gh{display:flex;align-items:center;gap:10px;padding:2px 4px 8px}
+.gh .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px}
+.gh b{font-size:16px}.gh span{margin-inline-start:auto;color:var(--mute);font-size:14px}
+.items{background:var(--card);border-radius:18px;overflow:hidden}
+.it{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:.5px solid var(--line);font-size:15px}
+.it:first-child{border-top:0}
+.it .m{flex:1;min-width:0}.it .m small{display:block;color:var(--mute);font-size:12px}
+.it .a{text-align:left;direction:rtl;font-weight:600;white-space:nowrap}
+.it .a small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.it button{background:none;border:0;color:var(--mute);font-size:16px;padding:4px 2px;cursor:pointer}
+
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.tile{background:var(--card);border:0;border-radius:18px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07);transition:transform .12s,background .12s}
+.tile:active{transform:scale(.94);background:var(--card2)}
+.tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px}
+.tile .nm{font-size:12px;color:var(--mute);margin-top:2px}
+.tile .v{font-size:13px;font-weight:700;letter-spacing:-.3px;direction:ltr;white-space:nowrap}
+.tile .bar{width:70%;height:3px;border-radius:2px;background:var(--card2);overflow:hidden}
+.tile .bar i{display:block;height:100%;border-radius:2px}
+.dh{display:flex;align-items:center;gap:12px;margin:2px 2px 14px}
+.dh .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px}
+.dh b{font-size:20px;display:block}.dh span{font-size:14px;color:var(--mute)}
+.sheet .items{background:var(--card2)}
+.sheet .it{border-top-color:rgba(255,255,255,.08)}
+.empty{color:var(--mute);text-align:center;padding:22px;font-size:15px}
+.fab{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);inset-inline-end:max(20px,calc(50% - 260px));width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;border:0;font-size:32px;box-shadow:0 8px 24px rgba(10,132,255,.45);cursor:pointer;z-index:5}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.ov.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 20px)}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sh b{font-size:18px}
+.sh button{background:none;border:0;color:var(--blue);font-size:16px;cursor:pointer}
+label{display:block;font-size:12px;color:var(--mute);margin:12px 2px 6px}
+input{font:inherit;color:var(--ink);background:var(--card2);border:0;border-radius:12px;padding:12px;width:100%;outline:none}
+.amt{font-size:40px;font-weight:700;text-align:center;letter-spacing:-1px;padding:14px;direction:ltr}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{border-color:var(--blue);background:rgba(10,132,255,.18)}
+.conv{background:var(--card2);border-radius:14px;padding:12px 14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.conv b{color:var(--ink);font-size:20px;direction:ltr}
+.rate{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}
+.rate input{width:110px;padding:8px;text-align:center;direction:ltr}
+.btn{width:100%;margin-top:16px;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.btn.g{background:var(--card2);color:var(--ink);font-weight:500;font-size:15px;padding:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rr{display:flex;align-items:center;gap:10px;margin-top:8px}.rr span{width:110px;font-weight:600;font-size:15px}.rr input{direction:ltr;text-align:center}
+.note{font-size:12px;color:var(--mute);margin:10px 2px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><h1>הטיול הגדול</h1><div class="sub" id="sub"></div></div><button class="icon" id="gear" aria-label="הגדרות">⚙︎</button></div>
+  <div class="card hero" id="hero"></div>
+  <div class="card"><h2>כמה מהתקציב בוזבז</h2><div class="chart" id="c1"></div></div>
+  <div class="card"><h2>הוצאות לפי קטגוריה</h2><div class="chart" id="c2"></div></div>
+  <div class="sec"><b>קטגוריות</b><span>הקש לפירוט</span></div>
+  <div class="tiles" id="tiles"></div>
+</main>
+<button class="fab" id="fab" aria-label="הוצאה חדשה">+</button>
+
+<div class="ov" id="ovAdd"><div class="sheet">
+  <div class="grab"></div>
+  <div class="sh"><button id="xAdd">ביטול</button><b>הוצאה חדשה</b><span style="width:44px"></span></div>
+  <input class="amt" id="amt" type="number" inputmode="decimal" step="any" placeholder="0">
+  <label>מטבע</label><div class="chips" id="curChips"></div>
+  <label>קטגוריה</label><div class="chips" id="catChips"></div>
+  <label>הערה (אופציונלי)</label><input id="note" placeholder="למשל: ארוחת ערב">
+  <div class="conv"><span>שווה בשקלים</span><b id="ils">₪0</b></div>
+  <div class="rate"><span>שער:</span><input id="rate" type="number" step="any" inputmode="decimal"><span id="rateInfo"></span></div>
+  <button class="btn" id="save">הוסף הוצאה</button>
+</div></div>
+
+<div class="ov" id="ovCat"><div class="sheet">
+  <div class="grab"></div>
+  <div class="sh"><span style="width:44px"></span><b>פירוט</b><button id="xCat">סיום</button></div>
+  <div id="catBody"></div>
+</div></div>
+
+<div class="ov" id="ovSet"><div class="sheet">
+  <div class="grab"></div>
+  <div class="sh"><span style="width:44px"></span><b>הגדרות</b><button id="xSet">סיום</button></div>
+  <label>תקציב כולל (₪)</label><input id="budget" type="number" inputmode="decimal">
+  <div class="grid"><div><label>תאריך התחלה</label><input id="start" type="date"></div><div><label>תאריך סיום</label><input id="end" type="date"></div></div>
+  <label>שערי המרה (כמה ₪ שווה יחידה אחת)</label>
+  <div id="rates"></div>
+  <p class="note" id="ratesDate"></p>
+  <div class="grid">
+    <div><label>הוספת מטבע (שם)</label><input id="newcur" maxlength="20" placeholder="פרנק שוויצרי"></div>
+    <div><label>שער ל־₪</label><input id="newrate" type="number" step="any" inputmode="decimal"></div>
+  </div>
+  <button class="btn g" id="addcur">הוסף מטבע</button>
+  <label>גיבוי</label>
+  <div class="grid"><button class="btn g" id="exp" style="margin:0">העתק נתונים</button><button class="btn g" id="imp" style="margin:0">שחזר מהלוח</button></div>
+  <p class="note">הנתונים נשמרים בדפדפן במכשיר הזה בלבד.</p>
+</div></div>
+
+<script>
+const CATS=[{n:"תחבורה",c:"#0a84ff",i:"🚆"},{n:"לינה",c:"#bf5af2",i:"🛏️"},{n:"אוכל",c:"#ff9f0a",i:"🍜"},{n:"ביגוד",c:"#ff375f",i:"👕"},{n:"שונות",c:"#64d2ff",i:"✨"}];
+const today=()=>new Date().toISOString().slice(0,10);
+const def=()=>({budget:50000,start:today(),end:new Date(Date.now()+180*864e5).toISOString().slice(0,10),
+  rates:{USD:3.7,EUR:4.0,GBP:4.7,THB:0.11,JPY:0.025,AUD:2.4,INR:0.042},ratesDate:"",expenses:[]});
+let S=null;
+try{S=JSON.parse(localStorage.getItem("tripbudget2")||"null")}catch(e){}
+if(!S){S=def();try{const o=JSON.parse(localStorage.getItem("tripbudget")||"null");
+  if(o&&Array.isArray(o.expenses)){S.budget=o.budget||S.budget;S.start=o.start||S.start;S.end=o.end||S.end;
+   S.expenses=o.expenses.map(e=>({id:e.id,amount:e.amount,cur:e.cur,rate:(o.rates&&o.rates[e.cur])||1,
+    cat:CATS.some(c=>c.n===e.cat)?e.cat:"שונות",note:e.note||"",date:e.date}))}}catch(e){}}
+function save(){try{localStorage.setItem("tripbudget2",JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const nf=n=>Math.round(n).toLocaleString("he-IL");
+const ils=e=>e.amount*e.rate;
+const dd=(a,b)=>Math.max(1,Math.round((new Date(b)-new Date(a))/864e5)+1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NAMES={USD:"דולר",EUR:"אירו",GBP:"ליש״ט",THB:"באט",JPY:"ין",AUD:"דולר אוסטרלי",CAD:"דולר קנדי",CHF:"פרנק שוויצרי",INR:"רופי",CNY:"יואן",KRW:"וון",VND:"דונג",IDR:"רופיה",MYR:"רינגיט",SGD:"דולר סינגפורי",NZD:"דולר ניו־זילנדי",MXN:"פסו מקסיקני",BRL:"ריאל ברזילאי",ARS:"פסו ארגנטינאי",PEN:"סול פרואני",COP:"פסו קולומביאני",CLP:"פסו צ׳יליאני",TRY:"לירה טורקית",EGP:"לירה מצרית",ZAR:"ראנד",AED:"דירהם",NPR:"רופי נפאלי",LKR:"רופי סרילנקי",PHP:"פסו פיליפיני",CZK:"קורונה צ׳כית",PLN:"זלוטי",HUF:"פורינט",SEK:"קרונה שוודית",NOK:"קרונה נורווגית",DKK:"קרונה דנית"};
+const cn=c=>NAMES[c]||c;
+const curs=()=>["₪",...Object.keys(S.rates)];
+const rateOf=c=>c==="₪"?1:(S.rates[c]||1);
+
+function donut(sl,center,sub){
+  const tot=sl.reduce((s,x)=>s+x.v,0),n=sl.filter(x=>x.v>0).length;let off=0,out="";
+  if(tot>0)sl.filter(x=>x.v>0).forEach(x=>{const p=x.v/tot*100,l=Math.max(.01,p-(n>1?1.2:0));
+    out+=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${x.c}" stroke-width="5" stroke-linecap="butt" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-off-(n>1?.6:0)}"/>`;off+=p});
+  return `<div class="dwrap"><svg viewBox="0 0 42 42"><g transform="rotate(-90 21 21)"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#2c2c2e" stroke-width="5"/>${out}</g></svg><div class="dc"><b>${center}</b><span>${sub}</span></div></div>`;
+}
+const lg=(c,t,v)=>`<div class="lg"><i style="background:${c}"></i>${t}<em>${v}</em></div>`;
+
+function render(){
+  const spent=S.expenses.reduce((s,e)=>s+ils(e),0),left=S.budget-spent;
+  const total=dd(S.start,S.end),el=Math.min(total,Math.max(1,dd(S.start,today()))),dl=Math.max(0,total-el);
+  const avg=spent/el,allow=dl>0?left/dl:left;
+  $("hero").innerHTML=`<div class="lab">נשאר בתקציב</div><div class="big" style="color:${left<0?'var(--red)':'var(--ink)'}">₪${nf(left)}</div>
+   <div class="stats"><div><b>₪${nf(avg)}</b><span>ממוצע יומי</span></div><div><b>₪${nf(Math.max(0,allow))}</b><span>מותר ליום</span></div><div><b>${dl}</b><span>ימים נותרו</span></div></div>`;
+  const pct=S.budget>0?spent/S.budget*100:0,over=spent>S.budget;
+  $("c1").innerHTML=donut([{v:spent,c:over?"#ff453a":"#30d158"},{v:Math.max(0,left),c:"#3a3a3c"}],Math.round(pct)+"%","מהתקציב")+
+   `<div class="leg">${lg(over?"#ff453a":"#30d158","בוזבז","₪"+nf(spent))}${lg("#3a3a3c","נשאר","₪"+nf(Math.max(0,left)))}${lg("#8e8e93","תקציב","₪"+nf(S.budget))}</div>`;
+  const by={};CATS.forEach(c=>by[c.n]=0);S.expenses.forEach(e=>by[e.cat]=(by[e.cat]||0)+ils(e));
+  $("c2").innerHTML=donut(CATS.map(c=>({v:by[c.n],c:c.c})),"₪"+nf(spent),"סה״כ")+
+   `<div class="leg">${CATS.map(c=>lg(c.c,c.n,"₪"+nf(by[c.n])+(spent>0?" · "+Math.round(by[c.n]/spent*100)+"%":""))).join("")}</div>`;
+  const mx=Math.max(1,...Object.values(by));
+  $("tiles").innerHTML=CATS.map(c=>`<button class="tile" data-k="${c.n}"><div class="ic" style="background:${c.c}2b">${c.i}</div><div class="nm">${c.n}</div><div class="v">₪${nf(by[c.n])}</div><div class="bar"><i style="width:${by[c.n]/mx*100}%;background:${c.c}"></i></div></button>`).join("");
+  $("tiles").querySelectorAll("button").forEach(b=>b.onclick=()=>{openCat=b.dataset.k;showCat();open("ovCat")});
+  const f=d=>new Date(d).toLocaleDateString("he-IL",{day:"numeric",month:"short"});
+  $("sub").textContent=f(S.start)+" – "+f(S.end)+" · "+total+" ימים";
+  if($("ovCat").classList.contains("on"))showCat();
+}
+let openCat=null;
+function showCat(){
+  const c=CATS.find(x=>x.n===openCat);if(!c)return;
+  const xs=S.expenses.filter(e=>e.cat===c.n).sort((a,b)=>b.id-a.id),t=xs.reduce((s,e)=>s+ils(e),0);
+  $("catBody").innerHTML=`<div class="dh"><div class="ic" style="background:${c.c}2b">${c.i}</div><div><b>${c.n}</b><span>סה״כ ₪${nf(t)} · ${xs.length} הוצאות</span></div></div>`+
+   (xs.length?`<div class="items">`+xs.map(e=>`<div class="it"><div class="m">${e.note?esc(e.note):c.n}<small>${e.date}</small></div><div class="a">${nf(e.amount)} ${esc(cn(e.cur))}${e.cur!=="₪"?`<small>₪${nf(ils(e))}</small>`:""}</div><button data-id="${e.id}" aria-label="מחק">✕</button></div>`).join("")+`</div>`:`<div class="empty">אין הוצאות בקטגוריה הזו</div>`);
+  $("catBody").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.expenses=S.expenses.filter(x=>x.id!==+b.dataset.id);save();render()});
+}
+
+let cCur="USD",cCat=CATS[2].n;
+function chips(){
+  $("curChips").innerHTML=curs().map(c=>`<button class="chip ${c===cCur?'on':''}" data-c="${esc(c)}">${esc(cn(c))}</button>`).join("");
+  $("catChips").innerHTML=CATS.map(c=>`<button class="chip ${c.n===cCat?'on':''}" data-k="${c.n}">${c.i} ${c.n}</button>`).join("");
+  $("curChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{cCur=b.dataset.c;$("rate").value=rateOf(cCur);chips();calc()});
+  $("catChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{cCat=b.dataset.k;chips()});
+}
+function calc(){
+  const a=parseFloat($("amt").value)||0,r=parseFloat($("rate").value)||0;
+  $("ils").textContent="₪"+(a*r).toLocaleString("he-IL",{maximumFractionDigits:2});
+  $("rateInfo").textContent=cCur==="₪"?"":"1 "+cn(cCur)+" = ₪"+rateOf(cCur)+(S.ratesDate?" (עודכן "+S.ratesDate+")":" (הערכה, כדאי לעדכן)");
+}
+const open=id=>$(id).classList.add("on"),close=id=>$(id).classList.remove("on");
+$("fab").onclick=()=>{if(!curs().includes(cCur))cCur="₪";$("amt").value="";$("note").value="";$("rate").value=rateOf(cCur);chips();calc();open("ovAdd");setTimeout(()=>$("amt").focus(),150)};
+$("xAdd").onclick=()=>close("ovAdd");
+$("amt").oninput=calc;$("rate").oninput=calc;
+$("save").onclick=()=>{
+  const a=parseFloat($("amt").value),r=parseFloat($("rate").value);
+  if(!(a>0)||!(r>0)){$("amt").focus();return}
+  S.expenses.push({id:Date.now(),amount:a,cur:cCur,rate:r,cat:cCat,note:$("note").value.trim(),date:today()});
+  save();render();close("ovAdd");
+};
+function ratesUI(){
+  $("rates").innerHTML=Object.keys(S.rates).map(c=>`<div class="rr"><span>${esc(cn(c))}</span><input type="number" step="any" inputmode="decimal" data-cur="${esc(c)}" value="${S.rates[c]}"></div>`).join("");
+  $("rates").querySelectorAll("input").forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);if(v>0){S.rates[i.dataset.cur]=v;S.ratesDate=today();save();ratesUI()}});
+  $("ratesDate").textContent=S.ratesDate?"שערים עודכנו לאחרונה: "+S.ratesDate:"השערים הם הערכה ראשונית. מומלץ לעדכן לפי שער היום. כל הוצאה נשמרת עם השער שהיה בעת הרישום.";
+}
+$("gear").onclick=()=>{$("budget").value=S.budget;$("start").value=S.start;$("end").value=S.end;ratesUI();open("ovSet")};
+$("xSet").onclick=()=>{close("ovSet");render()};
+$("budget").onchange=()=>{S.budget=parseFloat($("budget").value)||0;save();render()};
+$("start").onchange=()=>{if($("start").value){S.start=$("start").value;save();render()}};
+$("end").onchange=()=>{if($("end").value){S.end=$("end").value;save();render()}};
+$("addcur").onclick=()=>{const raw=$("newcur").value.trim(),c=NAMES[raw.toUpperCase()]?raw.toUpperCase():raw,r=parseFloat($("newrate").value);
+  if(c&&r>0&&c!=="₪"){S.rates[c]=r;S.ratesDate=today();$("newcur").value="";$("newrate").value="";save();ratesUI()}};
+$("exp").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$("exp").textContent="הועתק ✓"}catch(e){prompt("העתק ידנית:",JSON.stringify(S))}};
+$("imp").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){t=prompt("הדבק כאן את הנתונים:")||""}
+  try{const d=JSON.parse(t);if(d&&d.rates&&Array.isArray(d.expenses)){S=d;save();location.reload()}else throw 0}catch(e){$("imp").textContent="נתונים לא תקינים"}};
+$("xCat").onclick=()=>close("ovCat");
+document.querySelectorAll(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o){o.classList.remove("on");render()}}));
+render();
+</script>
+</body>
+</html>
