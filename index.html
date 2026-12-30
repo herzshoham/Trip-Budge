@@ -72,6 +72,7 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 12px;letter-spaci
 .fab{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);inset-inline-end:max(20px,calc(50% - 260px));width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;border:0;font-size:32px;box-shadow:0 8px 24px rgba(10,132,255,.45);cursor:pointer;z-index:5}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .ov.on{display:flex}
+#ovAdd{z-index:11}
 .sheet{background:var(--card);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 20px)}
 .grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
 .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -108,10 +109,11 @@ input{font:inherit;color:var(--ink);background:var(--card2);border:0;border-radi
 
 <div class="ov" id="ovAdd"><div class="sheet">
   <div class="grab"></div>
-  <div class="sh"><button id="xAdd">ביטול</button><b>הוצאה חדשה</b><span style="width:44px"></span></div>
+  <div class="sh"><button id="xAdd">ביטול</button><b id="addTitle">הוצאה חדשה</b><span style="width:44px"></span></div>
   <input class="amt" id="amt" type="number" inputmode="decimal" step="any" placeholder="0">
   <label>מטבע</label><div class="chips" id="curChips"></div>
   <label>קטגוריה</label><div class="chips" id="catChips"></div>
+  <label>תאריך</label><input id="date" type="date">
   <label>הערה (אופציונלי)</label><input id="note" placeholder="למשל: ארוחת ערב">
   <div class="conv"><span>שווה בשקלים</span><b id="ils">₪0</b></div>
   <div class="rate"><span>שער:</span><input id="rate" type="number" step="any" inputmode="decimal"><span id="rateInfo"></span></div>
@@ -144,8 +146,9 @@ input{font:inherit;color:var(--ink);background:var(--card2);border:0;border-radi
 
 <script>
 const CATS=[{n:"תחבורה",c:"#0a84ff",i:"🚆"},{n:"לינה",c:"#bf5af2",i:"🛏️"},{n:"אוכל",c:"#ff9f0a",i:"🍜"},{n:"ביגוד",c:"#ff375f",i:"👕"},{n:"שונות",c:"#64d2ff",i:"✨"}];
-const today=()=>new Date().toISOString().slice(0,10);
-const def=()=>({budget:50000,start:today(),end:new Date(Date.now()+180*864e5).toISOString().slice(0,10),
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const def=()=>({budget:50000,start:today(),end:iso(new Date(Date.now()+180*864e5)),
   rates:{USD:3.7,EUR:4.0,GBP:4.7,THB:0.11,JPY:0.025,AUD:2.4,INR:0.042},ratesDate:"",expenses:[]});
 let S=null;
 try{S=JSON.parse(localStorage.getItem("tripbudget2")||"null")}catch(e){}
@@ -174,10 +177,12 @@ const lg=(c,t,v)=>`<div class="lg"><i style="background:${c}"></i>${t}<em>${v}</
 
 function render(){
   const spent=S.expenses.reduce((s,e)=>s+ils(e),0),left=S.budget-spent;
-  const total=dd(S.start,S.end),el=Math.min(total,Math.max(1,dd(S.start,today()))),dl=Math.max(0,total-el);
-  const avg=spent/el,allow=dl>0?left/dl:left;
+  const now=today(),total=dd(S.start,S.end),before=now<S.start,after=now>S.end;
+  const el=before?0:after?total:dd(S.start,now),dl=before?total:after?0:total-el+1;
+  const trip=S.expenses.filter(e=>e.date>=S.start).reduce((s,e)=>s+ils(e),0);
+  const avg=el?trip/el:0,allow=dl>0?left/dl:0;
   $("hero").innerHTML=`<div class="lab">נשאר בתקציב</div><div class="big" style="color:${left<0?'var(--red)':'var(--ink)'}">₪${nf(left)}</div>
-   <div class="stats"><div><b>₪${nf(avg)}</b><span>ממוצע יומי</span></div><div><b>₪${nf(Math.max(0,allow))}</b><span>מותר ליום</span></div><div><b>${dl}</b><span>ימים נותרו</span></div></div>`;
+   <div class="stats"><div><b>${before?"—":"₪"+nf(avg)}</b><span>ממוצע יומי</span></div><div><b>₪${nf(Math.max(0,allow))}</b><span>מותר ליום</span></div><div><b>${dl}</b><span>ימים נותרו</span></div></div>`;
   const pct=S.budget>0?spent/S.budget*100:0,over=spent>S.budget;
   $("c1").innerHTML=donut([{v:spent,c:over?"#ff453a":"#30d158"},{v:Math.max(0,left),c:"#3a3a3c"}],Math.round(pct)+"%","מהתקציב")+
    `<div class="leg">${lg(over?"#ff453a":"#30d158","בוזבז","₪"+nf(spent))}${lg("#3a3a3c","נשאר","₪"+nf(Math.max(0,left)))}${lg("#8e8e93","תקציב","₪"+nf(S.budget))}</div>`;
@@ -187,24 +192,25 @@ function render(){
   const mx=Math.max(1,...Object.values(by));
   $("tiles").innerHTML=CATS.map(c=>`<button class="tile" data-k="${c.n}"><div class="ic" style="background:${c.c}2b">${c.i}</div><div class="nm">${c.n}</div><div class="v">₪${nf(by[c.n])}</div><div class="bar"><i style="width:${by[c.n]/mx*100}%;background:${c.c}"></i></div></button>`).join("");
   $("tiles").querySelectorAll("button").forEach(b=>b.onclick=()=>{openCat=b.dataset.k;showCat();open("ovCat")});
-  const f=d=>new Date(d).toLocaleDateString("he-IL",{day:"numeric",month:"short"});
+  const f=d=>new Date(d+"T12:00").toLocaleDateString("he-IL",{day:"numeric",month:"short"});
   $("sub").textContent=f(S.start)+" – "+f(S.end)+" · "+total+" ימים";
   if($("ovCat").classList.contains("on"))showCat();
 }
 let openCat=null;
 function showCat(){
   const c=CATS.find(x=>x.n===openCat);if(!c)return;
-  const xs=S.expenses.filter(e=>e.cat===c.n).sort((a,b)=>b.id-a.id),t=xs.reduce((s,e)=>s+ils(e),0);
+  const xs=S.expenses.filter(e=>e.cat===c.n).sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.id-a.id),t=xs.reduce((s,e)=>s+ils(e),0);
   $("catBody").innerHTML=`<div class="dh"><div class="ic" style="background:${c.c}2b">${c.i}</div><div><b>${c.n}</b><span>סה״כ ₪${nf(t)} · ${xs.length} הוצאות</span></div></div>`+
-   (xs.length?`<div class="items">`+xs.map(e=>`<div class="it"><div class="m">${e.note?esc(e.note):c.n}<small>${e.date}</small></div><div class="a">${nf(e.amount)} ${esc(cn(e.cur))}${e.cur!=="₪"?`<small>₪${nf(ils(e))}</small>`:""}</div><button data-id="${e.id}" aria-label="מחק">✕</button></div>`).join("")+`</div>`:`<div class="empty">אין הוצאות בקטגוריה הזו</div>`);
-  $("catBody").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.expenses=S.expenses.filter(x=>x.id!==+b.dataset.id);save();render()});
+   (xs.length?`<div class="items">`+xs.map(e=>`<div class="it"><div class="m">${e.note?esc(e.note):c.n}<small>${esc(e.date)}</small></div><div class="a">${nf(e.amount)} ${esc(cn(e.cur))}${e.cur!=="₪"?`<small>₪${nf(ils(e))}</small>`:""}</div><button data-edit="${+e.id}" aria-label="ערוך">✎</button><button data-id="${+e.id}" aria-label="מחק">✕</button></div>`).join("")+`</div>`:`<div class="empty">אין הוצאות בקטגוריה הזו</div>`);
+  $("catBody").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openForm(S.expenses.find(x=>x.id===+b.dataset.edit)));
+  $("catBody").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{if(!confirm("למחוק את ההוצאה?"))return;S.expenses=S.expenses.filter(x=>x.id!==+b.dataset.id);save();render()});
 }
 
 let cCur="USD",cCat=CATS[2].n;
 function chips(){
-  $("curChips").innerHTML=curs().map(c=>`<button class="chip ${c===cCur?'on':''}" data-c="${esc(c)}">${esc(cn(c))}</button>`).join("");
+  $("curChips").innerHTML=[...new Set([...curs(),cCur])].map(c=>`<button class="chip ${c===cCur?'on':''}" data-c="${esc(c)}">${esc(cn(c))}</button>`).join("");
   $("catChips").innerHTML=CATS.map(c=>`<button class="chip ${c.n===cCat?'on':''}" data-k="${c.n}">${c.i} ${c.n}</button>`).join("");
-  $("curChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{cCur=b.dataset.c;$("rate").value=rateOf(cCur);chips();calc()});
+  $("curChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{cCur=b.dataset.c;$("rate").value=editing&&editing.cur===cCur?editing.rate:rateOf(cCur);chips();calc()});
   $("catChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{cCat=b.dataset.k;chips()});
 }
 function calc(){
@@ -213,13 +219,22 @@ function calc(){
   $("rateInfo").textContent=cCur==="₪"?"":"1 "+cn(cCur)+" = ₪"+rateOf(cCur)+(S.ratesDate?" (עודכן "+S.ratesDate+")":" (הערכה, כדאי לעדכן)");
 }
 const open=id=>$(id).classList.add("on"),close=id=>$(id).classList.remove("on");
-$("fab").onclick=()=>{if(!curs().includes(cCur))cCur="₪";$("amt").value="";$("note").value="";$("rate").value=rateOf(cCur);chips();calc();open("ovAdd");setTimeout(()=>$("amt").focus(),150)};
+let editing=null;
+function openForm(e){
+  editing=e||null;
+  if(e){cCur=e.cur;cCat=e.cat}else if(!curs().includes(cCur))cCur="₪";
+  $("amt").value=e?e.amount:"";$("note").value=e?e.note:"";$("date").value=e?e.date:today();$("rate").value=e?e.rate:rateOf(cCur);
+  $("addTitle").textContent=e?"עריכת הוצאה":"הוצאה חדשה";$("save").textContent=e?"שמור שינויים":"הוסף הוצאה";
+  chips();calc();open("ovAdd");if(!e)setTimeout(()=>$("amt").focus(),150);
+}
+$("fab").onclick=()=>openForm();
 $("xAdd").onclick=()=>close("ovAdd");
 $("amt").oninput=calc;$("rate").oninput=calc;
 $("save").onclick=()=>{
   const a=parseFloat($("amt").value),r=parseFloat($("rate").value);
   if(!(a>0)||!(r>0)){$("amt").focus();return}
-  S.expenses.push({id:Date.now(),amount:a,cur:cCur,rate:r,cat:cCat,note:$("note").value.trim(),date:today()});
+  const x={id:editing?editing.id:Date.now(),amount:a,cur:cCur,rate:r,cat:cCat,note:$("note").value.trim(),date:$("date").value||today()};
+  if(editing)S.expenses=S.expenses.map(e=>e.id===x.id?x:e);else S.expenses.push(x);
   save();render();close("ovAdd");
 };
 function ratesUI(){
@@ -235,11 +250,18 @@ $("end").onchange=()=>{if($("end").value){S.end=$("end").value;save();render()}}
 $("addcur").onclick=()=>{const raw=$("newcur").value.trim(),c=NAMES[raw.toUpperCase()]?raw.toUpperCase():raw,r=parseFloat($("newrate").value);
   if(c&&r>0&&c!=="₪"){S.rates[c]=r;S.ratesDate=today();$("newcur").value="";$("newrate").value="";save();ratesUI()}};
 $("exp").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$("exp").textContent="הועתק ✓"}catch(e){prompt("העתק ידנית:",JSON.stringify(S))}};
+const day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v);
+const valid=d=>d&&d.rates&&typeof d.rates==="object"&&Number.isFinite(d.budget)&&day(d.start)&&day(d.end)&&Array.isArray(d.expenses)&&
+  d.expenses.every(e=>e&&Number.isFinite(e.id)&&Number.isFinite(e.amount)&&Number.isFinite(e.rate)&&typeof e.cur==="string"&&CATS.some(c=>c.n===e.cat)&&day(e.date));
 $("imp").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){t=prompt("הדבק כאן את הנתונים:")||""}
-  try{const d=JSON.parse(t);if(d&&d.rates&&Array.isArray(d.expenses)){S=d;save();location.reload()}else throw 0}catch(e){$("imp").textContent="נתונים לא תקינים"}};
+  try{const d=JSON.parse(t);if(!valid(d))throw 0;
+    if(!confirm(`לשחזר ${d.expenses.length} הוצאות? הנתונים הנוכחיים (${S.expenses.length} הוצאות) יוחלפו.`))return;
+    S=d;save();location.reload()}catch(e){$("imp").textContent="נתונים לא תקינים"}};
 $("xCat").onclick=()=>close("ovCat");
 document.querySelectorAll(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o){o.classList.remove("on");render()}}));
 render();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
